@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       type: "general",
     });
 
-    const token = signToken(user._id.toString());
+    const token = await signToken(user._id.toString());
     const response = jsonOk({ user: toAuthUser(user), token }, 201);
     response.cookies.set("skyhabit_token", token, {
       httpOnly: true,

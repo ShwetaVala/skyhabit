@@ -29,7 +29,7 @@ export function CategoryChips({
 
   return (
     <div
-      className="mb-4 flex gap-2 overflow-x-auto pb-1"
+      className="flex gap-1.5 overflow-x-auto pb-0.5"
       role="tablist"
       aria-label="Filter by category"
     >
@@ -41,10 +41,10 @@ export function CategoryChips({
           aria-selected={active === cat}
           onClick={() => onChange(cat)}
           className={cn(
-            "shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold capitalize transition-all",
+            "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition-all",
             active === cat
-              ? "bg-primary text-white shadow-md shadow-primary/20"
-              : "glass-card text-on-surface-variant hover:bg-white/80"
+              ? "sky-gradient-bg text-white shadow-sm"
+              : "surface-card text-on-surface-variant"
           )}
         >
           {cat === "all" ? "All" : cat}

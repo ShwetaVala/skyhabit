@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     const valid = await comparePassword(password, user.password);
     if (!valid) return jsonError("Invalid email or password", 401);
 
-    const token = signToken(user._id.toString());
+    const token = await signToken(user._id.toString());
     const response = jsonOk({ user: toAuthUser(user), token });
     response.cookies.set("skyhabit_token", token, {
       httpOnly: true,

@@ -1,4 +1,5 @@
 import { format, subDays } from "date-fns";
+import mongoose from "mongoose";
 import DailyLog from "@/models/DailyLog";
 import Streak from "@/models/Streak";
 import Habit from "@/models/Habit";
@@ -7,17 +8,27 @@ import Reward from "@/models/Reward";
 import { xpForCompletion, levelFromXp } from "@/lib/auth";
 import { todayKey } from "@/lib/utils";
 
+function toObjectId(id: string, label: string): mongoose.Types.ObjectId {
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    throw new Error(`Invalid ${label}`);
+  }
+  return new mongoose.Types.ObjectId(id);
+}
+
 export async function toggleHabitCompletion(
   userId: string,
   habitId: string,
   date = todayKey()
 ): Promise<{ completed: boolean; streak: number; xpEarned: number }> {
-  const habit = await Habit.findOne({ _id: habitId, userId });
+  const userOid = toObjectId(userId, "user id");
+  const habitOid = toObjectId(habitId, "habit id");
+
+  const habit = await Habit.findOne({ _id: habitOid, userId: userOid });
   if (!habit) throw new Error("Habit not found");
 
   const existing = await DailyLog.findOne({
-    userId,
-    itemId: habitId,
+    userId: userOid,
+    itemId: habitOid,
     itemType: "habit",
     date,
   });
@@ -30,14 +41,14 @@ export async function toggleHabitCompletion(
     completed = false;
   } else {
     await DailyLog.findOneAndUpdate(
-      { userId, itemId: habitId, itemType: "habit", date },
-      { completed: true },
-      { upsert: true, new: true }
+      { userId: userOid, itemId: habitOid, itemType: "habit", date },
+      { completed: true, userId: userOid, itemId: habitOid, itemType: "habit", date },
+      { upsert: true, returnDocument: "after" }
     );
     completed = true;
     xpEarned = xpForCompletion(habit.priority);
 
-    const user = await User.findById(userId);
+    const user = await User.findById(userOid);
     if (user) {
       user.xp += xpEarned;
       user.level = levelFromXp(user.xp);
@@ -45,7 +56,7 @@ export async function toggleHabitCompletion(
     }
   }
 
-  const streak = await updateStreak(userId, habitId, "habit", date, completed);
+  const streak = await updateStreak(userOid, habitOid, "habit", date, completed);
 
   habit.streak = streak.currentStreak;
   habit.longestStreak = streak.longestStreak;
@@ -63,8 +74,8 @@ export async function toggleHabitCompletion(
 }
 
 async function updateStreak(
-  userId: string,
-  itemId: string,
+  userId: mongoose.Types.ObjectId,
+  itemId: mongoose.Types.ObjectId,
   itemType: "habit" | "task" | "spiritual",
   date: string,
   completed: boolean
@@ -122,13 +133,26 @@ async function tryAwardBadge(
   const exists = await Reward.findOne({ userId, badgeId });
   if (exists) return;
 
-  await Reward.create({
-    userId,
-    badgeId,
-    title,
-    description,
-    icon: "emoji_events",
-  });
+  try {
+    await Reward.create({
+      userId,
+      badgeId,
+      title,
+      description,
+      icon: "emoji_events",
+    });
+  } catch (err) {
+    // Ignore duplicate badge races from rapid toggles
+    if (
+      err &&
+      typeof err === "object" &&
+      "code" in err &&
+      (err as { code: number }).code === 11000
+    ) {
+      return;
+    }
+    throw err;
+  }
 }
 
 export async function getCompletedIdsForDate(

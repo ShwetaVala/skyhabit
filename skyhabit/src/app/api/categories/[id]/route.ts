@@ -41,7 +41,7 @@ export async function PUT(req: NextRequest, { params }: Params) {
     const category = await Category.findOneAndUpdate(
       { _id: id, userId: user.id },
       parsed.data,
-      { new: true }
+      { returnDocument: "after" }
     );
 
     return jsonOk({

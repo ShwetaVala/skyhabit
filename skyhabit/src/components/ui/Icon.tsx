@@ -1,17 +1,136 @@
+import {
+  Home,
+  CheckCircle2,
+  Calendar,
+  Flower2,
+  BarChart3,
+  User,
+  TrendingUp,
+  Flame,
+  Clock,
+  Trophy,
+  ListTodo,
+  Sparkles,
+  PartyPopper,
+  Plus,
+  Check,
+  AlertCircle,
+  X,
+  Pencil,
+  Trash2,
+  ChevronRight,
+  LogOut,
+  Lightbulb,
+  ListOrdered,
+  Inbox,
+  GraduationCap,
+  Dumbbell,
+  Brain,
+  Briefcase,
+  Utensils,
+  Sunrise,
+  Coffee,
+  Droplet,
+  Footprints,
+  Moon,
+  Bed,
+  Sun,
+  Repeat,
+  Tag,
+  Lock,
+  Circle,
+  MoreVertical,
+  Search,
+  Bell,
+  Settings,
+  Cloud,
+  Crown,
+  Zap,
+  Shield,
+  Palette,
+  Smartphone,
+  BookOpen,
+  Wind,
+  type LucideIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  home: Home,
+  check_circle: CheckCircle2,
+  calendar_month: Calendar,
+  spa: Flower2,
+  leaderboard: BarChart3,
+  person: User,
+  insights: TrendingUp,
+  local_fire_department: Flame,
+  schedule: Clock,
+  emoji_events: Trophy,
+  task_alt: ListTodo,
+  auto_awesome: Sparkles,
+  celebration: PartyPopper,
+  add: Plus,
+  check: Check,
+  error_outline: AlertCircle,
+  close: X,
+  edit: Pencil,
+  delete: Trash2,
+  chevron_right: ChevronRight,
+  logout: LogOut,
+  lightbulb: Lightbulb,
+  timeline: ListOrdered,
+  inbox: Inbox,
+  school: GraduationCap,
+  fitness_center: Dumbbell,
+  self_improvement: Brain,
+  work: Briefcase,
+  restaurant: Utensils,
+  wb_twilight: Sunrise,
+  breakfast_dining: Coffee,
+  water_drop: Droplet,
+  lunch_dining: Utensils,
+  directions_run: Footprints,
+  dinner_dining: Moon,
+  nightlight: Moon,
+  bedtime: Bed,
+  wb_sunny: Sun,
+  event_repeat: Repeat,
+  category: Tag,
+  lock: Lock,
+  more_vert: MoreVertical,
+  search: Search,
+  notifications: Bell,
+  settings: Settings,
+  cloud: Cloud,
+  crown: Crown,
+  bolt: Zap,
+  shield: Shield,
+  palette: Palette,
+  devices: Smartphone,
+  menu_book: BookOpen,
+  air: Wind,
+  today: Sun,
+  routines: Repeat,
+};
+
 export function Icon({
   name,
   filled,
   className = "",
+  size = 20,
 }: {
   name: string;
   filled?: boolean;
   className?: string;
+  size?: number;
 }) {
+  const LucideIcon = ICON_MAP[name] ?? Circle;
   return (
-    <span
-      className={`material-symbols-outlined ${filled ? "filled" : ""} ${className}`}
-    >
-      {name}
-    </span>
+    <LucideIcon
+      size={size}
+      strokeWidth={filled ? 2.5 : 2}
+      className={cn("shrink-0", filled && "fill-current", className)}
+      aria-hidden
+    />
   );
 }

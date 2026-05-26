@@ -7,9 +7,23 @@ import { useRouter } from "next/navigation";
 import { useAppStore } from "@/store/useAppStore";
 import { api, CategoryItem } from "@/lib/api-client";
 import { useCategories } from "@/hooks/useCategories";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { UiCard } from "@/components/design/UiCard";
+import { StatCard } from "@/components/ui/StatCard";
 import { Icon } from "@/components/ui/Icon";
 import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { Modal } from "@/components/ui/Modal";
+
+function initials(name?: string) {
+  if (!name?.trim()) return "S";
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 export default function ProfilePage() {
   const { user, fetchMe, logout } = useAppStore();
@@ -55,14 +69,14 @@ export default function ProfilePage() {
   }
 
   async function handleSaveCategory() {
-    const name = newCatName.trim();
-    if (!name) return;
+    const catName = newCatName.trim();
+    if (!catName) return;
     try {
       if (editingCat) {
-        await api.updateCategory(editingCat.id, { name });
+        await api.updateCategory(editingCat.id, { name: catName });
         toast.success("Category renamed");
       } else {
-        await api.createCategory({ name, type: "all" });
+        await api.createCategory({ name: catName, type: "all" });
         toast.success("Category created");
       }
       setCatModal(false);
@@ -80,51 +94,51 @@ export default function ProfilePage() {
       toast.success("Category deleted");
       refreshCategories();
     } catch {
-      toast.error("Could not delete category");
+      toast.error("Could not delete");
     }
   }
 
   if (loading) return <LoadingSkeleton rows={3} />;
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-bold text-primary">Profile</h2>
+    <PageContainer>
+      <div>
+        <h2 className="text-display">Profile</h2>
+        <p className="text-subtitle">Account & preferences</p>
+      </div>
 
-      <section className="glass-card flex flex-col items-center rounded-2xl p-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-container text-3xl font-bold text-primary">
-          {user?.name?.[0]?.toUpperCase() ?? "S"}
+      <UiCard className="flex flex-col items-center text-center sm:flex-row sm:text-left">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl sky-gradient-bg text-2xl font-bold text-white shadow-md">
+          {initials(user?.name)}
         </div>
-        <p className="mt-3 font-bold">{user?.email}</p>
-        <div className="mt-2 flex gap-2">
-          <span className="rounded-full bg-primary-container/50 px-3 py-1 text-xs font-bold text-primary">
-            Level {user?.level}
-          </span>
-          <span className="rounded-full bg-secondary-container/50 px-3 py-1 text-xs font-bold text-secondary">
-            {user?.xp} XP
-          </span>
+        <div className="mt-4 sm:mt-0 sm:ml-5 sm:flex-1">
+          <p className="text-xl font-bold">{user?.name}</p>
+          <p className="text-sm text-on-surface-variant">{user?.email}</p>
+          <Link href="/pro" className="btn-primary mt-3 inline-flex text-xs">
+            <Icon name="crown" size={14} className="text-white" />
+            Upgrade to Pro
+          </Link>
         </div>
-      </section>
+      </UiCard>
 
-      <section className="glass-card space-y-4 rounded-2xl p-4">
-        <div>
-          <label className="mb-1 block text-sm font-medium">Display Name</label>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-xl bg-surface-container-low px-4 py-3 outline-none"
-          />
-        </div>
-        <button
-          onClick={handleSave}
-          className="w-full rounded-xl bg-primary py-3 font-semibold text-white"
-        >
-          Save Changes
+      <div className="grid gap-3 sm:grid-cols-3">
+        <StatCard label="Level" value={user?.level ?? 1} sub="current" icon="emoji_events" purple />
+        <StatCard label="XP" value={user?.xp ?? 0} sub="total earned" icon="insights" />
+        <StatCard label="Alerts" value={unread} sub="unread" icon="notifications" />
+      </div>
+
+      <UiCard>
+        <h3 className="section-title mb-3">Account</h3>
+        <label className="text-label mb-1 block">Display name</label>
+        <input value={name} onChange={(e) => setName(e.target.value)} className="input-field" />
+        <button type="button" onClick={handleSave} className="btn-primary mt-3 w-full sm:w-auto">
+          Save changes
         </button>
-      </section>
+      </UiCard>
 
-      <section className="glass-card rounded-2xl p-4">
+      <UiCard>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-semibold text-primary">Categories</h3>
+          <h3 className="section-title">Categories</h3>
           <button
             type="button"
             onClick={() => {
@@ -132,118 +146,109 @@ export default function ProfilePage() {
               setNewCatName("");
               setCatModal(true);
             }}
-            className="text-sm font-semibold text-primary"
+            className="text-xs font-semibold text-primary"
           >
             + Add
           </button>
         </div>
-        <ul className="m-0 list-none space-y-2 p-0">
+        <ul className="divide-y divide-outline-variant/40">
           {categories.map((c) => (
-            <li
-              key={c.id}
-              className="flex items-center justify-between rounded-xl bg-surface-container-low/80 px-3 py-2"
-            >
-              <span className="truncate text-sm font-medium">{c.name}</span>
-              <div className="flex shrink-0 gap-2">
+            <li key={c.id} className="flex items-center justify-between py-2.5">
+              <span className="text-sm font-medium">{c.name}</span>
+              <div className="flex gap-1">
                 <button
                   type="button"
-                  aria-label={`Rename ${c.name}`}
                   onClick={() => {
                     setEditingCat(c);
                     setNewCatName(c.name);
                     setCatModal(true);
                   }}
-                  className="text-primary"
+                  className="icon-btn !h-8 !w-8"
+                  aria-label="Rename"
                 >
-                  <Icon name="edit" className="text-lg" />
+                  <Icon name="edit" size={14} />
                 </button>
                 <button
                   type="button"
-                  aria-label={`Delete ${c.name}`}
                   onClick={() => handleDeleteCategory(c.id)}
-                  className="text-error"
+                  className="icon-btn !h-8 !w-8 text-error"
+                  aria-label="Delete"
                 >
-                  <Icon name="delete" className="text-lg" />
+                  <Icon name="delete" size={14} />
                 </button>
               </div>
             </li>
           ))}
         </ul>
-      </section>
+      </UiCard>
 
       <Modal
         open={catModal}
         onClose={() => setCatModal(false)}
         title={editingCat ? "Rename category" : "New category"}
       >
-        <div className="space-y-4">
+        <div className="space-y-3">
           <input
             value={newCatName}
             onChange={(e) => setNewCatName(e.target.value)}
-            placeholder="Category name"
-            className="w-full rounded-xl bg-surface-container-low px-4 py-3 outline-none"
+            className="input-field"
             maxLength={50}
           />
-          <button
-            type="button"
-            onClick={handleSaveCategory}
-            className="w-full rounded-xl bg-primary py-3 font-semibold text-white"
-          >
+          <button type="button" onClick={handleSaveCategory} className="btn-primary w-full">
             {editingCat ? "Save" : "Create"}
           </button>
         </div>
       </Modal>
 
-      <section>
-        <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-semibold text-primary">Notifications</h3>
-          {unread > 0 && (
-            <span className="rounded-full bg-error px-2 py-0.5 text-xs text-white">
-              {unread}
-            </span>
-          )}
-        </div>
-        {notifications.length === 0 ? (
-          <p className="text-sm text-on-surface-variant">No notifications yet</p>
-        ) : (
-          <div className="space-y-2">
-            {notifications.slice(0, 5).map((n) => (
-              <div
-                key={n.id}
-                className={`glass-card rounded-xl p-3 ${!n.read ? "border-l-4 border-primary" : ""}`}
-              >
-                <p className="text-sm font-semibold">{n.title}</p>
-                <p className="text-xs text-on-surface-variant">{n.body}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+      <UiCard>
+        <h3 className="section-title mb-3">Quick links</h3>
+        <nav className="divide-y divide-outline-variant/40">
+          {[
+            { href: "/settings", icon: "settings", label: "Settings" },
+            { href: "/analytics", icon: "leaderboard", label: "Stats" },
+            { href: "/rewards", icon: "emoji_events", label: "Rewards" },
+            { href: "/pro", icon: "crown", label: "Subscription" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex items-center gap-3 py-3 text-sm font-medium"
+            >
+              <Icon name={item.icon} size={18} className="text-primary" />
+              {item.label}
+              <Icon name="chevron_right" size={16} className="ml-auto text-on-surface-variant" />
+            </Link>
+          ))}
+        </nav>
+      </UiCard>
 
-      <nav className="glass-card space-y-1 rounded-2xl p-2">
-        {[
-          { href: "/rewards", icon: "emoji_events", label: "Rewards" },
-          { href: "/analytics", icon: "leaderboard", label: "Analytics" },
-        ].map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/50"
-          >
-            <Icon name={item.icon} className="text-primary" />
-            <span className="font-medium">{item.label}</span>
-            <Icon name="chevron_right" className="ml-auto" />
-          </Link>
-        ))}
-      </nav>
+      {notifications.length > 0 && (
+        <UiCard>
+          <h3 className="section-title mb-3">Notifications</h3>
+          <ul className="space-y-2">
+            {notifications.slice(0, 5).map((n) => (
+              <li
+                key={n.id}
+                className={`rounded-xl px-3 py-2 text-xs ${
+                  !n.read ? "bg-primary-container/40 border-l-2 border-primary" : "bg-surface-container-low"
+                }`}
+              >
+                <p className="font-semibold">{n.title}</p>
+                <p className="text-on-surface-variant">{n.body}</p>
+              </li>
+            ))}
+          </ul>
+        </UiCard>
+      )}
 
       <button
+        type="button"
         onClick={handleLogout}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-error/30 py-3 text-error"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-error/25 py-3 text-sm font-semibold text-error hover:bg-error/5"
       >
-        <Icon name="logout" />
-        Sign Out
+        <Icon name="logout" size={18} />
+        Sign out
       </button>
-    </div>
+    </PageContainer>
   );
 }

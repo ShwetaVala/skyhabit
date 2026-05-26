@@ -1,11 +1,10 @@
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import { NextRequest } from "next/server";
 import { connectDB } from "./db";
 import User, { IUser } from "@/models/User";
+import { signToken, verifyToken } from "./jwt";
 
-const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
+export { signToken, verifyToken };
 
 export type AuthUser = {
   id: string;
@@ -15,6 +14,7 @@ export type AuthUser = {
   timezone: string;
   xp: number;
   level: number;
+  onboardingCompleted: boolean;
 };
 
 export async function hashPassword(password: string): Promise<string> {
@@ -28,21 +28,6 @@ export async function comparePassword(
   return bcrypt.compare(password, hash);
 }
 
-export function signToken(userId: string): string {
-  return jwt.sign({ userId }, JWT_SECRET, {
-    expiresIn: JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"],
-  });
-}
-
-export function verifyToken(token: string): { userId: string } | null {
-  try {
-    const payload = jwt.verify(token, JWT_SECRET) as { userId: string };
-    return payload;
-  } catch {
-    return null;
-  }
-}
-
 export function toAuthUser(user: IUser): AuthUser {
   return {
     id: user._id.toString(),
@@ -52,6 +37,7 @@ export function toAuthUser(user: IUser): AuthUser {
     timezone: user.timezone,
     xp: user.xp,
     level: user.level,
+    onboardingCompleted: user.onboardingCompleted ?? false,
   };
 }
 
@@ -70,7 +56,7 @@ export async function authenticateRequest(
   const token = getTokenFromRequest(req);
   if (!token) return null;
 
-  const payload = verifyToken(token);
+  const payload = await verifyToken(token);
   if (!payload) return null;
 
   await connectDB();

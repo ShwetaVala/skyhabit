@@ -18,7 +18,7 @@ export async function PUT(req: NextRequest) {
     if (body.timezone) updates.timezone = body.timezone;
 
     const user = await User.findByIdAndUpdate(authUser.id, updates, {
-      new: true,
+      returnDocument: "after",
     });
 
     if (!user) return jsonError("User not found", 404);

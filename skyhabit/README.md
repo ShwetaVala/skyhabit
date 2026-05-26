@@ -1,43 +1,55 @@
 # SkyHabit
 
-A production-ready **habit tracker and productivity platform** with a calm sky-blue aesthetic. Fully generic and user-driven — no hardcoded lifestyles, routines, or personal content.
+A production-ready **habit tracker and productivity platform** with a calm sky-blue aesthetic. Fully user-driven — habits, planner tasks, wellness practices, analytics, and rewards.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-black)
+
+## Screenshots
+
+| Dashboard | Habits timeline | Planner |
+|-----------|-----------------|---------|
+| Premium KPI cards, day schedule, heatmap | Time-based timeline + list views | Task timeline + checklist |
+
+_Add your own screenshots after deploy and place them in `docs/screenshots/`._
 
 ## Features
 
-- **Custom habits** — study, work, fitness, wellness, or any plan type you define
-- **Weekly planner** — daily tasks with priorities, categories, and completion tracking
-- **Wellness module** — user-defined mindfulness, meditation, or recovery practices
-- **Analytics** — weekly charts, monthly heatmaps, streaks, insights
-- **Rewards** — XP, levels, badges, achievements
-- **Categories** — create, rename, and organize unlimited custom categories
-- **Auth** — JWT (httpOnly cookies), signup, login, forgot password
-- **Notifications** — in-app reminders API (push-ready)
+- **Smart onboarding** — wake/sleep schedule generates starter habits
+- **Dashboard** — progress rings, day timeline, weekly heatmap, categories
+- **Habits** — list + timeline views, drag-reorder on schedule, CRUD
+- **Planner** — dated tasks with schedule times and premium timeline UI
+- **Today** — unified day view for habits and tasks
+- **Wellness** — mood check-in, tickable wellness tools with suggestions, practices
+- **Routines, Stats, Profile, Settings, Pro** — full app shell
+- **Analytics & rewards** — charts, streaks, XP, badges
+- **Auth** — JWT in httpOnly cookies (signup, login, logout)
+- **Categories** — custom habit/task categories
 
 ## Tech stack
 
-| Layer | Stack |
-|-------|--------|
-| Frontend | Next.js 16, React 19, Tailwind CSS 4, Framer Motion, Zustand |
-| Backend | Next.js API Routes |
-| Database | MongoDB + Mongoose |
-| Auth | JWT + bcrypt |
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 16, React 19, Tailwind CSS 4, Framer Motion |
+| State | Zustand |
+| Backend | Next.js App Router API routes (serverless on Vercel) |
+| Database | MongoDB Atlas + Mongoose |
+| Auth | `jose` (JWT), bcrypt |
 
-## Quick start
+## Installation
 
 ### Prerequisites
 
-- Node.js 18+
-- MongoDB ([local](https://www.mongodb.com/try/download/community) or [Atlas](https://www.mongodb.com/atlas))
+- **Node.js 18+**
+- **MongoDB** — [Atlas](https://www.mongodb.com/atlas) (recommended) or local
 
-### Installation
+### Local setup
 
 ```bash
 git clone <your-repo-url>
-cd skyhabit
+cd skyhabit   # or: cd <repo>/skyhabit if monorepo root
 npm install
 cp .env.example .env.local
 ```
@@ -45,17 +57,31 @@ cp .env.example .env.local
 Edit `.env.local`:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/skyhabit
-JWT_SECRET=generate-a-long-random-string-here
+MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/skyhabit
+JWT_SECRET=<32+ character random string>
 JWT_EXPIRES_IN=7d
 NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+Generate a secret (PowerShell):
+
+```powershell
+[Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }))
 ```
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Visit [http://localhost:3000](http://localhost:3000) → **Sign up** → complete onboarding.
+
+### Production build (pre-deploy check)
+
+```bash
+npm run build
+npm run lint
+npm run start
+```
 
 ## Environment variables
 
@@ -64,64 +90,82 @@ Open [http://localhost:3000](http://localhost:3000).
 | `MONGODB_URI` | Yes | MongoDB connection string |
 | `JWT_SECRET` | Yes | Secret for signing JWTs (32+ random chars) |
 | `JWT_EXPIRES_IN` | No | Token expiry (default `7d`) |
-| `NEXT_PUBLIC_APP_URL` | Yes | Public app URL for CORS/links |
+| `NEXT_PUBLIC_APP_URL` | Yes | Public URL, e.g. `https://your-app.vercel.app` |
 
-Never commit `.env.local` or secrets to Git.
+**Never commit** `.env`, `.env.local`, or secrets. Only `.env.example` is tracked.
 
-## API reference
+## Deployment
 
-### Auth
+### 1. MongoDB Atlas
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/signup` | Register (seeds generic categories only) |
-| POST | `/api/auth/login` | Login |
-| POST | `/api/auth/logout` | Logout |
-| GET | `/api/auth/me` | Current user |
-| POST | `/api/auth/forgot-password` | Request password reset |
+1. Create a free [Atlas](https://www.mongodb.com/atlas) cluster.
+2. **Database Access** → create user with read/write.
+3. **Network Access** → allow `0.0.0.0/0` (required for Vercel serverless) or Vercel IP ranges.
+4. Copy connection string → set as `MONGODB_URI`.
 
-### Categories
+### 2. GitHub
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/categories?type=habit` | List categories |
-| POST | `/api/categories` | Create category |
-| PUT | `/api/categories/:id` | Update (renames linked habits/tasks) |
-| DELETE | `/api/categories/:id` | Delete category |
+```bash
+git init
+git add .
+git commit -m "feat: production-ready SkyHabit platform"
+git branch -M main
+git remote add origin https://github.com/<user>/<repo>.git
+git push -u origin main
+```
 
-### Habits
+If this repo is a **monorepo**, push from the repository root; set Vercel **Root Directory** to `skyhabit`.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/habits` | List habits (`?category=&module=&date=`) |
-| POST | `/api/habits` | Create habit |
-| PUT | `/api/habits/:id` | Update or `{ toggleComplete: true }` |
-| DELETE | `/api/habits/:id` | Delete habit |
+### 3. Vercel
 
-### Tasks
+1. Go to [vercel.com/new](https://vercel.com/new) → Import Git repository.
+2. **Root Directory:** `skyhabit` (if app lives in subfolder).
+3. **Framework Preset:** Next.js (auto-detected).
+4. **Environment variables** (Production + Preview):
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/tasks?date=YYYY-MM-DD` | List tasks for date |
-| POST | `/api/tasks` | Create task |
-| PUT | `/api/tasks/:id` | Update task |
-| DELETE | `/api/tasks/:id` | Delete task |
+   | Name | Value |
+   |------|--------|
+   | `MONGODB_URI` | Atlas connection string |
+   | `JWT_SECRET` | Strong random secret |
+   | `JWT_EXPIRES_IN` | `7d` |
+   | `NEXT_PUBLIC_APP_URL` | `https://<your-project>.vercel.app` |
 
-### Analytics & dashboard
+5. Deploy → wait for build → open production URL.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/dashboard` | Dashboard aggregates |
-| GET | `/api/analytics` | Charts, heatmap, insights |
-| GET | `/api/wellness` | Wellness habits for today |
-| GET | `/api/rewards` | Badges & achievements |
+6. After first deploy, update `NEXT_PUBLIC_APP_URL` to the final domain if using a custom domain, then **Redeploy**.
 
-### User & notifications
+### Post-deployment checklist
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| PUT | `/api/user` | Update profile |
-| GET/POST | `/api/notifications` | List / create notifications |
+- [ ] Sign up / log in works
+- [ ] Onboarding creates habits
+- [ ] Dashboard timeline and habits list load
+- [ ] Planner tasks create and toggle
+- [ ] Wellness practices toggle
+- [ ] Mobile layout (sidebar + bottom nav)
+- [ ] No 500 errors in Vercel → Functions logs
+
+### Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| `MONGODB_URI` error | Set env var in Vercel; redeploy |
+| 401 after deploy | New `JWT_SECRET` invalidates old cookies — log in again |
+| Build fails on Vercel | Run `npm run build` locally; fix TypeScript errors |
+| API timeout | Use Atlas M0+; check IP allowlist |
+
+## API overview
+
+| Area | Base path |
+|------|-----------|
+| Auth | `/api/auth/*` |
+| Habits | `/api/habits` |
+| Tasks | `/api/tasks` |
+| Dashboard | `/api/dashboard` |
+| Analytics | `/api/analytics` |
+| Wellness | `/api/wellness` |
+| Categories | `/api/categories` |
+
+See route files under `src/app/api/` for request bodies.
 
 ## Project structure
 
@@ -130,58 +174,23 @@ src/
 ├── app/
 │   ├── (app)/          # Authenticated pages
 │   ├── (auth)/         # Login, signup
-│   └── api/            # REST API
-├── components/         # UI components
-├── hooks/              # useCategories, etc.
-├── lib/                # Auth, DB, validators, services
+│   ├── api/            # REST API (serverless)
+│   └── onboarding/
+├── components/         # UI, layout, habits, tasks, wellness
+├── lib/                # auth, db, jwt, validators, schedule-utils
 ├── models/             # Mongoose schemas
-└── store/              # Zustand global state
+└── store/              # Zustand
 ```
-
-## Deployment
-
-### Vercel (recommended)
-
-1. Push repo to GitHub
-2. Import project in [Vercel](https://vercel.com)
-3. Set root directory to `skyhabit` if monorepo
-4. Add environment variables from `.env.example`
-5. Deploy
-
-### MongoDB Atlas
-
-1. Create a free cluster
-2. Add database user + network access (`0.0.0.0/0` for Vercel)
-3. Copy connection string to `MONGODB_URI`
-
-### Production checklist
-
-- [ ] Strong `JWT_SECRET`
-- [ ] MongoDB Atlas with IP allowlist
-- [ ] `NODE_ENV=production`
-- [ ] `NEXT_PUBLIC_APP_URL` set to production domain
-- [ ] Run `npm run build` locally before deploy
 
 ## Scripts
 
 ```bash
-npm run dev      # Development server
+npm run dev      # Development (localhost:3000)
 npm run build    # Production build
-npm run start    # Start production server
+npm run start    # Run production build locally
 npm run lint     # ESLint
 ```
 
 ## License
 
-MIT — use freely for personal or commercial projects.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit with clear messages
-4. Open a pull request
-
----
-
-Built with the **Celestial Minimalism** design language — calm, minimal, and adaptable to any lifestyle.
+MIT

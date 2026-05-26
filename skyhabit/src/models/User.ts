@@ -1,5 +1,15 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
+export interface UserPreferences {
+  wakeTime?: string;
+  sleepTime?: string;
+  studyGoals?: boolean;
+  workoutGoals?: boolean;
+  meditationGoals?: boolean;
+  workSchedule?: boolean;
+  mealSchedule?: boolean;
+}
+
 export interface IUser extends Document {
   name: string;
   email: string;
@@ -8,6 +18,8 @@ export interface IUser extends Document {
   timezone: string;
   xp: number;
   level: number;
+  onboardingCompleted: boolean;
+  preferences: UserPreferences;
   resetToken?: string;
   resetTokenExpiry?: Date;
   createdAt: Date;
@@ -23,6 +35,16 @@ const UserSchema = new Schema<IUser>(
     timezone: { type: String, default: "UTC" },
     xp: { type: Number, default: 0 },
     level: { type: Number, default: 1 },
+    onboardingCompleted: { type: Boolean, default: false },
+    preferences: {
+      wakeTime: String,
+      sleepTime: String,
+      studyGoals: Boolean,
+      workoutGoals: Boolean,
+      meditationGoals: Boolean,
+      workSchedule: Boolean,
+      mealSchedule: Boolean,
+    },
     resetToken: { type: String, select: false },
     resetTokenExpiry: { type: Date, select: false },
   },

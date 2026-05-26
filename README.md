@@ -1,23 +1,35 @@
-# Skyflow Life Management System
+# SkyFlow Life Management System
 
-This repository contains design references (Stitch HTML mockups) and the production **SkyHabit** application.
-
-## Run the app
-
-```bash
-cd skyhabit
-npm install
-cp .env.example .env.local
-# Edit .env.local with MongoDB URI and JWT_SECRET
-npm run dev
-```
-
-Full documentation: **[skyhabit/README.md](./skyhabit/README.md)**
+Production monorepo for **SkyHabit** — a premium habit tracker and productivity platform.
 
 ## Repository layout
 
 | Path | Description |
 |------|-------------|
-| `skyhabit/` | Production Next.js app (deploy this) |
-| `celestial_minimalism/` | Design system specification |
-| `*/code.html` | Original UI mockups (reference only) |
+| [`skyhabit/`](./skyhabit/) | Next.js 16 full-stack app (UI + API routes + MongoDB) |
+
+## Quick start
+
+```bash
+cd skyhabit
+npm install
+cp .env.example .env.local
+# Edit .env.local — see skyhabit/README.md
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Deploy to Vercel
+
+1. Push this repository to GitHub.
+2. [Import the project in Vercel](https://vercel.com/new).
+3. Set **Root Directory** to `skyhabit`.
+4. Add environment variables (see [skyhabit/README.md](./skyhabit/README.md#deployment)).
+5. Deploy.
+
+Full instructions: **[skyhabit/README.md](./skyhabit/README.md)**
+
+## License
+
+MIT

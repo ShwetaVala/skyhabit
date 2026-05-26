@@ -1,42 +1,77 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
+import { usePathname } from "next/navigation";
 import { useAppStore } from "@/store/useAppStore";
+import { PageToolbar } from "@/components/design/PageToolbar";
+import { api } from "@/lib/api-client";
+import { Icon } from "@/components/ui/Icon";
 
-export function AppHeader({ title }: { title?: string }) {
+function getGreeting(): string {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
+}
+
+export function AppHeader() {
+  const pathname = usePathname();
   const user = useAppStore((s) => s.user);
-  const displayName = user?.name?.split(" ")[0] ?? "there";
+  const firstName = user?.name?.split(" ")[0] ?? "there";
+  const initial = user?.name?.[0]?.toUpperCase() ?? "?";
+  const [unread, setUnread] = useState(0);
+
+  const isDashboard = pathname === "/dashboard";
+
+  useEffect(() => {
+    api
+      .getNotifications()
+      .then((r) => setUnread(r.unreadCount))
+      .catch(() => {});
+  }, []);
+
+  if (isDashboard) {
+    return (
+      <header className="glass-header sticky top-0 z-40 lg:static">
+        <div className="page-container !py-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-display">
+                {getGreeting()}, Hello, {firstName}{" "}
+                <span aria-hidden>👋</span>
+              </h1>
+              <p className="text-subtitle mt-0.5">
+                You&apos;re doing great today. Keep building your streak.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <PageToolbar unread={unread} />
+              <Link
+                href="/profile"
+                className="flex h-9 w-9 items-center justify-center rounded-xl sky-gradient-bg text-xs font-bold text-white shadow-sm lg:hidden"
+                aria-label="Profile"
+              >
+                {initial}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </header>
+    );
+  }
 
   return (
-    <header className="glass-header fixed top-0 left-0 right-0 z-40 flex h-16 items-center justify-between px-5">
-      <div className="flex min-w-0 items-center gap-3">
-        <Link href="/profile" className="shrink-0">
-          <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-primary-container">
-            {user?.avatar ? (
-              <img
-                src={user.avatar}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary-container text-sm font-bold text-primary">
-                {user?.name?.[0]?.toUpperCase() ?? "?"}
-              </div>
-            )}
+    <header className="glass-header sticky top-0 z-40 lg:hidden">
+      <div className="flex h-12 items-center justify-between gap-3 px-4">
+        <Link href="/dashboard" className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg sky-gradient-bg">
+            <Icon name="cloud" size={16} className="text-white" />
           </div>
+          <span className="text-sm font-bold sky-gradient-text">SkyHabit</span>
         </Link>
-        <h1 className="truncate text-lg font-bold text-primary">
-          {title ?? `Hello, ${displayName}`}
-        </h1>
+        <PageToolbar unread={unread} />
       </div>
-      <Link
-        href="/profile"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-primary/10"
-        aria-label="Notifications and profile"
-      >
-        <Icon name="notifications" className="text-primary" />
-      </Link>
     </header>
   );
 }

@@ -22,7 +22,11 @@ export async function GET(req: NextRequest) {
   if (module) filter.module = module;
   if (category && category !== "all") filter.category = category;
 
-  const habits = await Habit.find(filter).sort({ order: 1, createdAt: 1 });
+  const habits = await Habit.find(filter).sort({
+    scheduledTime: 1,
+    order: 1,
+    createdAt: 1,
+  });
   const completedIds = await getCompletedIdsForDate(user.id, date, "habit");
 
   return jsonOk({

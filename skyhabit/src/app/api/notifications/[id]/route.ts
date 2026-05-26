@@ -16,7 +16,7 @@ export async function PUT(req: NextRequest, { params }: Params) {
   const notification = await Notification.findOneAndUpdate(
     { _id: id, userId: user.id },
     { read: true },
-    { new: true }
+    { returnDocument: "after" }
   );
 
   if (!notification) return jsonError("Not found", 404);

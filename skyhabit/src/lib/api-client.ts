@@ -4,6 +4,24 @@ type ApiResponse<T> = {
   error?: string;
 };
 
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+export const UNAUTHORIZED_EVENT = "skyhabit:unauthorized";
+
+function notifyUnauthorized() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT));
+  }
+}
+
 async function request<T>(
   path: string,
   options: RequestInit = {}
@@ -17,10 +35,19 @@ async function request<T>(
     credentials: "include",
   });
 
-  const json: ApiResponse<T> = await res.json();
+  let json: ApiResponse<T>;
+  try {
+    json = await res.json();
+  } catch {
+    throw new ApiError("Invalid server response", res.status);
+  }
 
   if (!res.ok || !json.success) {
-    throw new Error(json.error ?? "Request failed");
+    const message = json.error ?? "Request failed";
+    if (res.status === 401) {
+      notifyUnauthorized();
+    }
+    throw new ApiError(message, res.status);
   }
 
   return json.data as T;
@@ -140,6 +167,28 @@ export const api = {
       method: "PUT",
       body: JSON.stringify(body),
     }),
+
+  getOnboardingStatus: () =>
+    request<{
+      onboardingCompleted: boolean;
+      preferences: Record<string, unknown>;
+    }>("/api/onboarding"),
+
+  completeOnboarding: (prefs: OnboardingPreferences) =>
+    request<{ habitsCreated: number; onboardingCompleted: boolean }>(
+      "/api/onboarding",
+      { method: "POST", body: JSON.stringify(prefs) }
+    ),
+};
+
+export type OnboardingPreferences = {
+  wakeTime: string;
+  sleepTime: string;
+  studyGoals: boolean;
+  workoutGoals: boolean;
+  meditationGoals: boolean;
+  workSchedule: boolean;
+  mealSchedule: boolean;
 };
 
 export type AuthUser = {
@@ -150,6 +199,7 @@ export type AuthUser = {
   timezone: string;
   xp: number;
   level: number;
+  onboardingCompleted?: boolean;
 };
 
 export type CategoryItem = {
@@ -168,11 +218,14 @@ export type HabitItem = {
   priority: string;
   module: string;
   icon?: string;
+  scheduledTime?: string;
+  reminderEnabled?: boolean;
   streak: number;
   longestStreak: number;
   completed?: boolean;
   notes?: string;
   repeatType?: string;
+  order?: number;
 };
 
 export type TaskItem = {
@@ -185,6 +238,7 @@ export type TaskItem = {
   module: string;
   order: number;
   dueDate?: string;
+  notes?: string;
   repeatType?: string;
 };
 
@@ -197,6 +251,7 @@ export type DashboardData = {
   tasksTotal: number;
   focusHabit: { id: string; title: string; category: string } | null;
   weekData: { date: string; label: string; percent: number }[];
+  topStreaks?: { itemId: string; current: number; longest: number }[];
   user: AuthUser;
   quote: string;
   xpProgress: number;

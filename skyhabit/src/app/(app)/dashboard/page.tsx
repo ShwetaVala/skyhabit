@@ -2,17 +2,50 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import toast from "react-hot-toast";
 import { useAppStore } from "@/store/useAppStore";
-import { ProgressRing } from "@/components/ui/ProgressRing";
-import { HabitList } from "@/components/habits/HabitList";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { StatCard } from "@/components/ui/StatCard";
+import { DayTimeline } from "@/components/habits/DayTimeline";
+import { HabitRow } from "@/components/design/HabitRow";
+import { FilterTabs } from "@/components/design/FilterTabs";
+import { UiCard } from "@/components/design/UiCard";
+import {
+  HabitFormModal,
+  habitToFormValues,
+  type HabitFormValues,
+} from "@/components/habits/HabitFormModal";
+import { useCategories } from "@/hooks/useCategories";
 import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { Icon } from "@/components/ui/Icon";
+import { HabitItem } from "@/lib/api-client";
+import { applyReorderTimes } from "@/lib/schedule-utils";
+const categoryIcon: Record<string, string> = {
+  Personal: "person",
+  "Health & Fitness": "fitness_center",
+  "Study & Learning": "school",
+  "Work & Career": "work",
+  "Wellness & Mindfulness": "spa",
+  "Daily Routine": "event_repeat",
+};
 
 export default function DashboardPage() {
-  const { dashboard, fetchDashboard, habits, fetchHabits, toggleHabit, user } =
-    useAppStore();
+  const {
+    dashboard,
+    fetchDashboard,
+    habits,
+    fetchHabits,
+    toggleHabit,
+    updateHabit,
+    deleteHabit,
+  } = useAppStore();
+  const { categories } = useCategories("habit");
   const [loading, setLoading] = useState(true);
+  const [habitFilter, setHabitFilter] = useState("all");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editing, setEditing] = useState<HabitItem | null>(null);
+  const [form, setForm] = useState<HabitFormValues>(habitToFormValues());
+  const [forDayTimeline, setForDayTimeline] = useState(false);
 
   useEffect(() => {
     Promise.all([fetchDashboard(), fetchHabits()]).finally(() =>
@@ -20,140 +53,287 @@ export default function DashboardPage() {
     );
   }, [fetchDashboard, fetchHabits]);
 
-  if (loading) return <LoadingSkeleton rows={4} />;
+  if (loading) {
+    return (
+      <PageContainer>
+        <LoadingSkeleton rows={6} />
+      </PageContainer>
+    );
+  }
+
   if (!dashboard) return null;
 
-  const routineHabits = habits.slice(0, 4);
-  const firstName = user?.name?.split(" ")[0] ?? "there";
+  const productivityScore = Math.round(
+    (dashboard.todayCompletion + dashboard.wellnessCompletion) / 2
+  );
+  const streak = dashboard.topStreaks?.[0]?.current ?? 0;
+  const maxHeat = Math.max(...dashboard.weekData.map((d) => d.percent), 1);
+
+  const categoryMap = habits.reduce<Record<string, { done: number; total: number }>>(
+    (acc, h) => {
+      if (!acc[h.category]) acc[h.category] = { done: 0, total: 0 };
+      acc[h.category].total += 1;
+      if (h.completed) acc[h.category].done += 1;
+      return acc;
+    },
+    {}
+  );
+  const topCategories = Object.entries(categoryMap).slice(0, 5);
+
+  const filteredHabits = habits.filter((h) => {
+    if (habitFilter === "completed") return h.completed;
+    if (habitFilter === "pending") return !h.completed;
+    return true;
+  });
+
+  const completedCount = habits.filter((h) => h.completed).length;
+
+  async function handleToggle(id: string) {
+    try {
+      await toggleHabit(id);
+    } catch {
+      toast.error("Could not update habit");
+    }
+  }
+
+  function openEdit(habit: HabitItem, onTimeline = false) {
+    setEditing(habit);
+    setForDayTimeline(onTimeline);
+    setForm(habitToFormValues(habit));
+    setModalOpen(true);
+  }
+
+  async function handleSave() {
+    if (!editing || !form.title.trim()) return;
+    const data: Record<string, unknown> = {
+      title: form.title.trim(),
+      category: form.category,
+      priority: form.priority,
+      reminderEnabled: form.reminderEnabled,
+    };
+    if (forDayTimeline && form.scheduledTime) {
+      data.scheduledTime = form.scheduledTime;
+    } else if (!forDayTimeline) {
+      data.scheduledTime = null;
+    }
+    try {
+      await updateHabit(
+        editing.id,
+        data as Partial<HabitItem> & { scheduledTime?: string | null }
+      );
+      toast.success("Habit updated");
+      setModalOpen(false);
+      setEditing(null);
+    } catch {
+      toast.error("Failed to update");
+    }
+  }
+
+  async function handleDelete(habit: HabitItem) {
+    if (!confirm(`Delete "${habit.title}"?`)) return;
+    try {
+      await deleteHabit(habit.id);
+      toast.success("Deleted");
+    } catch {
+      toast.error("Failed to delete");
+    }
+  }
+
+  async function handleReorder(reordered: HabitItem[]) {
+    try {
+      await Promise.all(
+        applyReorderTimes(reordered).map((patch) =>
+          updateHabit(patch.id, {
+            order: patch.order,
+            scheduledTime: patch.scheduledTime,
+          })
+        )
+      );
+      await fetchHabits();
+    } catch {
+      toast.error("Could not reorder");
+      await fetchHabits();
+    }
+  }
+
+  const scheduleHabits =
+    habits.filter((h) => h.scheduledTime).length > 0
+      ? habits.filter((h) => h.scheduledTime)
+      : habits;
 
   return (
-    <div className="space-y-6">
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="glass-card rounded-2xl p-6"
-      >
-        <p className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-          Good day, {firstName}
-        </p>
-        <h2 className="mt-1 text-2xl font-bold sky-gradient-text">
-          Today&apos;s focus
-        </h2>
-        <div className="mt-4 flex items-center gap-6">
-          <div className="relative shrink-0">
-            <ProgressRing percent={dashboard.todayCompletion} size={96} />
-            <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-primary">
-              {dashboard.todayCompletion}%
-            </span>
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm text-on-surface-variant">
-              {dashboard.habitsCompleted} of {dashboard.habitsTotal} habits
-            </p>
-            <p className="text-sm text-on-surface-variant">
-              {dashboard.tasksCompleted} of {dashboard.tasksTotal} tasks
-            </p>
-            {dashboard.focusHabit && (
-              <p className="mt-2 truncate font-semibold text-primary">
-                Focus: {dashboard.focusHabit.title}
-              </p>
-            )}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-primary-container/50 px-3 py-1 text-xs font-bold text-primary">
-                Lvl {dashboard.user.level}
-              </span>
-              <span className="text-xs text-on-surface-variant">
-                {dashboard.xpProgress}/100 XP
-              </span>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      <div className="grid grid-cols-2 gap-4">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="glass-card rounded-2xl p-4"
-        >
-          <Icon name="bolt" className="text-primary" />
-          <p className="mt-2 text-2xl font-bold text-primary">
-            {dashboard.user.xp}
-          </p>
-          <p className="text-xs text-on-surface-variant">Total XP</p>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="glass-card rounded-2xl p-4"
-        >
-          <Icon name="spa" className="text-tertiary" />
-          <p className="mt-2 text-2xl font-bold text-tertiary">
-            {dashboard.wellnessCompletion}%
-          </p>
-          <p className="text-xs text-on-surface-variant">Wellness score</p>
-        </motion.div>
+    <PageContainer>
+      <div className="dash-kpi-row">
+        <StatCard
+          highlight
+          progressPercent={dashboard.todayCompletion}
+          label="Today's Progress"
+          value={`${dashboard.habitsCompleted}/${dashboard.habitsTotal}`}
+          sub="habits completed"
+          icon="check_circle"
+        />
+        <StatCard
+          label="Current Streak"
+          value={`${streak} days`}
+          sub="Keep it going!"
+          icon="local_fire_department"
+          iconClassName="text-amber-500"
+        />
+        <StatCard
+          label="Productivity Score"
+          value={productivityScore}
+          sub="Excellent"
+          icon="insights"
+          trend="↑ 12% vs yesterday"
+        />
+        <StatCard
+          purple
+          progressPercent={dashboard.xpProgress}
+          label="Level"
+          value={`Level ${dashboard.user.level}`}
+          sub={`${dashboard.xpProgress} / 100 XP`}
+          icon="emoji_events"
+        />
       </div>
 
-      <motion.blockquote
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="glass-card rounded-2xl border-l-4 border-primary p-5 italic text-on-surface-variant"
-      >
-        &ldquo;{dashboard.quote}&rdquo;
-      </motion.blockquote>
+      <div className="dash-main-grid">
+        <UiCard padding="md">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="section-title">Today&apos;s Schedule</h2>
+            <Link href="/planner" className="text-xs font-semibold text-primary">
+              Planner →
+            </Link>
+          </div>
+          <DayTimeline
+            habits={scheduleHabits}
+            onToggle={handleToggle}
+            onEdit={(h) => openEdit(h, true)}
+            onDelete={handleDelete}
+            onReorder={handleReorder}
+            compact
+            maxHeight={380}
+          />
+        </UiCard>
 
-      <section>
-        <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-bold text-primary">Weekly trend</h3>
-          <Link href="/analytics" className="text-xs font-semibold text-primary">
-            View all
-          </Link>
+        <div className="page-stack !gap-4">
+          <UiCard padding="md">
+            <h2 className="section-title mb-3">Weekly Heatmap</h2>
+            <div className="grid grid-cols-7 gap-1">
+              {dashboard.weekData.map((d) => (
+                <div key={d.date} className="space-y-1">
+                  <div className="grid grid-cols-1 gap-1">
+                    {[0, 1, 2, 3].map((row) => (
+                      <div
+                        key={row}
+                        className="heatmap-cell w-full"
+                        style={{
+                          backgroundColor: `rgba(11, 142, 196, ${
+                            0.15 + (d.percent / maxHeat) * (0.2 + row * 0.15)
+                          })`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <span className="block text-center text-[9px] text-on-surface-variant">
+                    {d.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </UiCard>
+
+          <UiCard padding="md">
+            <h2 className="section-title mb-3">Categories</h2>
+            <ul className="space-y-3">
+              {topCategories.map(([cat, { done, total }]) => (
+                <li key={cat} className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-container/60 text-primary">
+                    <Icon name={categoryIcon[cat] ?? "category"} size={18} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-semibold">{cat}</span>
+                      <span className="text-on-surface-variant">
+                        {done}/{total}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-container">
+                      <div
+                        className="h-full rounded-full sky-gradient-bg"
+                        style={{ width: `${total ? (done / total) * 100 : 0}%` }}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/habits"
+              className="btn-ghost mt-4 w-full text-center text-xs"
+            >
+              View All Categories
+            </Link>
+          </UiCard>
         </div>
-        <div className="glass-card rounded-2xl p-4">
-          <div
-            className="flex h-32 items-end justify-between gap-2"
-            role="img"
-            aria-label="Weekly completion chart"
-          >
-            {dashboard.weekData.map((d) => (
-              <div
-                key={d.date}
-                className="flex flex-1 flex-col items-center gap-1"
-              >
-                <div
-                  className="w-full min-h-[4px] rounded-t-lg bg-gradient-to-t from-primary to-primary-container"
-                  style={{ height: `${Math.max(d.percent, 4)}%` }}
-                />
-                <span className="text-[10px] text-on-surface-variant">
-                  {d.label}
-                </span>
-              </div>
-            ))}
+      </div>
+
+      <UiCard padding="md">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="section-title">Habits</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <FilterTabs
+              tabs={[
+                { id: "all", label: `All (${habits.length})` },
+                { id: "completed", label: `Completed (${completedCount})` },
+                {
+                  id: "pending",
+                  label: `Pending (${habits.length - completedCount})`,
+                },
+              ]}
+              active={habitFilter}
+              onChange={setHabitFilter}
+            />
+            <Link href="/habits" className="btn-primary !py-2 !text-xs">
+              <Icon name="add" size={16} className="text-white" />
+              Add Habit
+            </Link>
           </div>
         </div>
-      </section>
-
-      {routineHabits.length > 0 && (
-        <section>
-          <h3 className="mb-3 font-bold text-primary">Today&apos;s routine</h3>
-          <HabitList habits={routineHabits} onToggle={toggleHabit} />
-        </section>
-      )}
-
-      <Link
-        href="/rewards"
-        className="glass-card flex items-center justify-between rounded-2xl p-4 transition-opacity hover:opacity-90"
-      >
-        <div className="flex items-center gap-3">
-          <Icon name="emoji_events" className="text-2xl text-amber-500" />
-          <span className="font-semibold">Rewards & badges</span>
+        <div>
+          {filteredHabits.length === 0 ? (
+            <p className="py-6 text-center text-sm text-on-surface-variant">
+              No habits in this view.
+            </p>
+          ) : (
+            filteredHabits.map((habit) => (
+              <HabitRow
+                key={habit.id}
+                habit={habit}
+                onToggle={() => handleToggle(habit.id)}
+                onEdit={() => openEdit(habit, false)}
+                onDelete={() => handleDelete(habit)}
+              />
+            ))
+          )}
         </div>
-        <Icon name="chevron_right" />
-      </Link>
-    </div>
+      </UiCard>
+
+      <HabitFormModal
+        open={modalOpen}
+        onClose={() => {
+          setModalOpen(false);
+          setEditing(null);
+          setForDayTimeline(false);
+        }}
+        title={forDayTimeline ? "Edit schedule time" : "Edit habit"}
+        values={form}
+        onChange={setForm}
+        categories={categories}
+        catLoading={false}
+        onSubmit={handleSave}
+        submitLabel="Save changes"
+        showScheduledTime={forDayTimeline}
+      />
+    </PageContainer>
   );
 }
