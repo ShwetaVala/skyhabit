@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SkyHabit - Niyam</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadc",
+                        "primary": "#006686",
+                        "inverse-on-surface": "#eff1f3",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#005b78",
+                        "on-secondary-fixed-variant": "#224e47",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#c0e8ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#5c4d70",
+                        "secondary-fixed": "#bdece2",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#7bd1fa",
+                        "tertiary": "#67587b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-container": "#bdece2",
+                        "surface-bright": "#f7f9fb",
+                        "outline-variant": "#bec8ce",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#a2d0c6",
+                        "background": "#f7f9fb",
+                        "surface-tint": "#006686",
+                        "primary-fixed-dim": "#7bd1fa",
+                        "tertiary-fixed": "#eddcff",
+                        "tertiary-container": "#d4c1ea",
+                        "outline": "#6f787e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#4f4062",
+                        "tertiary-fixed-dim": "#d2bfe8",
+                        "on-secondary-container": "#416c65",
+                        "secondary": "#3b665f",
+                        "on-tertiary-fixed": "#221534",
+                        "primary-container": "#7dd3fc",
+                        "on-primary-fixed": "#001e2b",
+                        "surface-container": "#eceef0",
+                        "on-primary-fixed-variant": "#004d66",
+                        "on-surface-variant": "#3f484e",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "stack-sm": "12px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "stack-md": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background: linear-gradient(135deg, #f7f9fb 0%, #eddcff 100%);
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #191c1e;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(125, 211, 252, 0.15);
+        }
+        .spiritual-gradient {
+            background: linear-gradient(135deg, #006686, #67587b);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-niyam-ring {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 25;
+            transition: stroke-dashoffset 1s ease-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5 docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center w-full px-margin-mobile h-16 max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User profile portrait" class="w-full h-full object-cover" data-alt="A close-up portrait of a serene young woman with a calm expression, softly lit by morning sunlight. The background is a blurred, airy minimalist room in pale blue and lavender tones, reflecting a peaceful lifestyle. The visual style is clean, modern, and high-key, with a focus on natural beauty and mental clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIAs7y7Kxpm20svAhYj3_PynD4SjkE27aSHtjjxz65BOtedZ7qw50KtwDqlWLbrXL0s9-l_B9iIuYOhBSUi5oe2laDEQYpXgPZRkF_O4j1KVajnWWCfzV1ptrKYNPV2I21ryZb4Se_O-3eShSp3sqbr_skmrZDzQc48hgJa153WjsT-rtWieb1hHVmDRNX8d9WjS_nOyBjBpWg7LhMjAknx5wDnl7oMR0lz0XeSf9yexwwylTzqY6q9dyKzlXUabFW136DG5KGvBmj"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Good Morning, Seeker</h1>
+</div>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary/10 transition-colors rounded-full">notifications</button>
+</div>
+</header>
+<main class="max-w-screen-xl mx-auto px-margin-mobile pt-stack-md">
+<!-- Streak & Spiritual Summary -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-md">
+<div class="md:col-span-2 glass-card rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest">Spiritual Momentum</span>
+<h2 class="font-headline-xl text-headline-xl text-primary mt-2">12 Day Streak</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Your soul is finding its rhythm. Keep the light burning.</p>
+</div>
+<div class="mt-stack-sm flex gap-2">
+<div class="h-1.5 flex-1 bg-primary-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-4/5 rounded-full"></div>
+</div>
+<span class="font-label-caps text-label-caps text-primary">80%</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col items-center justify-center text-center">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary active-niyam-ring" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">3/6</span>
+</div>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface mt-4">Niyams Complete</h3>
+</div>
+</section>
+<!-- Spiritual Items Bento Grid -->
+<section class="mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Daily Niyams</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Morning Prayer -->
+<div class="glass-card rounded-xl p-5 flex items-center gap-4 group cursor-pointer hover:bg-white/90 transition-all">
+<div class="w-14 h-14 rounded-full spiritual-gradient flex items-center justify-center shadow-lg shadow-primary/20 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md font-bold text-on-surface">Morning Prayer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sunrise connection</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary-container flex items-center justify-center bg-primary text-white">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</div>
+<!-- Noon Prayer -->
+<div class="glass-card rounded-xl p-5 flex items-center gap-4 group cursor-pointer hover:bg-white/90 transition-all">
+<div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center shadow-lg shadow-primary/10 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md font-bold text-on-surface">Noon Prayer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Midday mindfulness</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant"></div>
+</div>
+<!-- Aarti -->
+<div class="glass-card rounded-xl p-5 flex items-center gap-4 group cursor-pointer hover:bg-white/90 transition-all">
+<div class="w-14 h-14 rounded-full bg-tertiary-container flex items-center justify-center shadow-lg shadow-tertiary/10 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md font-bold text-on-surface">Aarti</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Divine offering</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary-container flex items-center justify-center bg-primary text-white">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</div>
+<!-- Shastra Listening -->
+<div class="glass-card rounded-xl p-5 flex items-center gap-4 group cursor-pointer hover:bg-white/90 transition-all">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center shadow-lg shadow-secondary/10 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">audio_file</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md font-bold text-on-surface">Shastra Listening</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Holy discourse audio</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary-container flex items-center justify-center bg-primary text-white">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</div>
+<!-- Reading Holy Books -->
+<div class="glass-card rounded-xl p-5 flex items-center gap-4 group cursor-pointer hover:bg-white/90 transition-all">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center shadow-lg shadow-primary/10 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md font-bold text-on-surface">Holy Scriptures</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Silent wisdom study</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant"></div>
+</div>
+<!-- Night Prayer -->
+<div class="glass-card rounded-xl p-5 flex items-center gap-4 group cursor-pointer hover:bg-white/90 transition-all">
+<div class="w-14 h-14 rounded-full bg-tertiary flex items-center justify-center shadow-lg shadow-tertiary/20 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md font-bold text-on-surface">Night Prayer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gratitude before rest</p>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant"></div>
+</div>
+</div>
+</section>
+<!-- Gratitude Section -->
+<section class="mb-stack-lg">
+<div class="glass-card rounded-xl p-6 overflow-hidden relative">
+<div class="flex flex-col md:flex-row items-center gap-8">
+<div class="w-full md:w-1/3">
+<div class="aspect-square rounded-xl overflow-hidden shadow-inner">
+<img alt="Peaceful nature sunset" class="w-full h-full object-cover" data-alt="A tranquil landscape at twilight featuring a calm lake reflecting a soft lavender and blue sky. The mountains in the distance are silhouetted against the fading light. The composition is minimal and serene, with high-quality atmospheric lighting that evokes a sense of deep peace and spiritual reflection, perfectly matching the SkyHabit aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqA8QXByyxSTmkffiJicNPEC7a4f3Z9NjLwUv5zen_hH6fPf79hqS3mITFo8Wqra8jGMyw_9jrouh76IkbeqViOtsS86yObn_BBs9q2pzHwJTQYzIHMaZQd_vnZLJ6YUJrqmpt7uGpN29AxFYiDIqzEu4EXfbhV6jrffzTgZey9zUhU0ZBumbk8srucJidL6eMRd6yhe4I_DLFQ--PAIxefQirvicowLV4OiKK9fekZ6BAxe1w1_YMhdOba01kSWjBVmWLZgUWJvSo"/>
+</div>
+</div>
+<div class="w-full md:w-2/3">
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest">Gratitude Journal</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">What lightened your soul today?</h2>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl p-4 font-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary/20 min-h-[120px] transition-all" placeholder="I am grateful for the stillness of the morning..."></textarea>
+<div class="flex justify-between items-center mt-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-primary-container border-2 border-white flex items-center justify-center text-[10px] font-bold text-primary">MH</div>
+<div class="w-8 h-8 rounded-full bg-tertiary-container border-2 border-white flex items-center justify-center text-[10px] font-bold text-tertiary">SK</div>
+</div>
+<button class="bg-primary text-white font-label-caps text-label-caps px-6 py-3 rounded-full shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-transform">SAVE NOTE</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface/70 dark:bg-surface-container-low/70 backdrop-blur-lg border-t border-white/30 shadow-[0_-4px_20px_rgba(125,211,252,0.15)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline hover:text-primary transition-all active:scale-110 duration-300" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline hover:text-primary transition-all active:scale-110 duration-300" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-label-caps text-label-caps mt-1">Habits</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed bg-primary-container/30 rounded-full px-4 py-1 active:scale-110 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-caps text-label-caps mt-0.5">Niyam</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline hover:text-primary transition-all active:scale-110 duration-300" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 dark:text-outline hover:text-primary transition-all active:scale-110 duration-300" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps mt-1">Stats</span>
+</a>
+</nav>
+<!-- Floating Action Button (Only on main destinations) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 rounded-full spiritual-gradient text-white flex items-center justify-center shadow-2xl shadow-primary/40 active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+        // Micro-interaction for niyam toggling
+        document.querySelectorAll('.glass-card.group').forEach(card => {
+            card.addEventListener('click', function() {
+                const checkmark = this.querySelector('.w-6.h-6');
+                const isChecked = checkmark.classList.contains('bg-primary');
+                
+                if (isChecked) {
+                    checkmark.classList.remove('bg-primary', 'text-white');
+                    checkmark.classList.add('border-outline-variant');
+                    checkmark.innerHTML = '';
+                } else {
+                    checkmark.classList.remove('border-outline-variant');
+                    checkmark.classList.add('bg-primary', 'text-white');
+                    checkmark.innerHTML = '<span class="material-symbols-outlined text-[16px] font-bold">check</span>';
+                }
+            });
+        });
+    </script>
+</body></html>

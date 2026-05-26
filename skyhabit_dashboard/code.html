@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SkyHabit Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d8dadc",
+                    "primary": "#006686",
+                    "inverse-on-surface": "#eff1f3",
+                    "error": "#ba1a1a",
+                    "on-background": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#005b78",
+                    "on-secondary-fixed-variant": "#224e47",
+                    "on-surface": "#191c1e",
+                    "primary-fixed": "#c0e8ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-container": "#5c4d70",
+                    "secondary-fixed": "#bdece2",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#7bd1fa",
+                    "tertiary": "#67587b",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#00201c",
+                    "secondary-container": "#bdece2",
+                    "surface-bright": "#f7f9fb",
+                    "outline-variant": "#bec8ce",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "surface": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "inverse-surface": "#2d3133",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#a2d0c6",
+                    "background": "#f7f9fb",
+                    "surface-tint": "#006686",
+                    "primary-fixed-dim": "#7bd1fa",
+                    "tertiary-fixed": "#eddcff",
+                    "tertiary-container": "#d4c1ea",
+                    "outline": "#6f787e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#4f4062",
+                    "tertiary-fixed-dim": "#d2bfe8",
+                    "on-secondary-container": "#416c65",
+                    "secondary": "#3b665f",
+                    "on-tertiary-fixed": "#221534",
+                    "primary-container": "#7dd3fc",
+                    "on-primary-fixed": "#001e2b",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed-variant": "#004d66",
+                    "on-surface-variant": "#3f484e",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e6e8ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "48px",
+                    "stack-sm": "12px",
+                    "margin-desktop": "40px",
+                    "gutter": "16px",
+                    "margin-mobile": "20px",
+                    "stack-md": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top right, #e0f2fe, #f7f9fb 60%);
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(125, 211, 252, 0.12);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.8s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s ease-out forwards;
+        }
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+        .sky-gradient-text {
+            background: linear-gradient(135deg, #006686, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5 h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden border-2 border-white shadow-sm transition-transform active:scale-90 duration-200">
+<img alt="User profile portrait" class="w-full h-full object-cover" data-alt="A clean, minimalist vector avatar of a professional user with short hair and modern glasses. The background is a soft, solid mint green, matching a celestial productivity app aesthetic. The lighting is bright and even, reinforcing a calm and organized personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7MpnngRc9rh2diRjCBETafo4BSvg6JCu469iUgmJtLcfPhFEy_y_72qpn2fe0KqcOaHzkyoNeEFGildJmSzr2sw7GZtagwnvsGSRWBw9iZ6weg-r5ysnHju2b14PgaPmXcKiq9DBlX21ntnCPRA1YfMrNyk0mHgUUjpifnYxHVkyHFJVG4KPGvhSjoMNrSeNkZEdQT9Yzau0lFosP_jTfJ2XUYr0xrB3kgo3jHCq5_8eZCAL5y7aaPE1PSDoybK_zt7L7moXEUSrY"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">SkyHabit</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="mt-20 px-margin-mobile max-w-lg mx-auto md:max-w-4xl lg:max-w-6xl md:grid md:grid-cols-12 md:gap-gutter">
+<!-- Greeting Section -->
+<section class="col-span-12 mb-stack-md">
+<div class="relative overflow-hidden rounded-xl p-8 bg-gradient-to-br from-primary-container/40 to-surface-bright border border-white/50">
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-extrabold text-primary mb-1">Good Morning, Seeker</h2>
+<p class="font-body-md text-on-surface-variant/80">Your journey to clarity continues today.</p>
+</div>
+<!-- Abstract Sky Elements -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-10 -bottom-10 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+</div>
+</section>
+<!-- Bento Layout Start -->
+<!-- Today's Focus Card -->
+<section class="col-span-12 md:col-span-7 mb-stack-md">
+<div class="glass-card rounded-xl p-6 h-full flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant opacity-60 mb-1">TODAY'S FOCUS</h3>
+<p class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Overall Progress</p>
+</div>
+<div class="flex items-center gap-1 bg-primary/10 text-primary px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-caps text-label-caps">12-day streak</span>
+</div>
+</div>
+<div class="flex items-center justify-around py-4">
+<div class="relative w-32 h-32 md:w-40 md:h-40">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-primary-container/30 stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-primary stroke-current progress-ring-circle" cx="50" cy="50" fill="transparent" r="40" stroke-linecap="round" stroke-width="8" style="stroke-dasharray: 251.2; stroke-dashoffset: 87.92;"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg font-bold text-primary">65%</span>
+<span class="text-[10px] font-label-caps text-on-surface-variant">COMPLETE</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-body-sm text-on-surface-variant">4/6 Habits Done</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></div>
+<span class="font-body-sm text-on-surface-variant">2 Pending</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats & Productivity Card -->
+<div class="col-span-12 md:col-span-5 flex flex-col gap-gutter mb-stack-md">
+<!-- Productivity Score -->
+<div class="glass-card rounded-xl p-6 flex items-center justify-between overflow-hidden relative">
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant opacity-60 mb-1">PRODUCTIVITY</h3>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg font-extrabold sky-gradient-text">85</span>
+<span class="font-label-caps text-on-surface-variant">XP TODAY</span>
+</div>
+</div>
+<div class="w-14 h-14 bg-primary-container/20 rounded-xl flex items-center justify-center border border-primary/10">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<!-- Quote Card -->
+<div class="glass-card rounded-xl p-6 bg-gradient-to-tr from-surface-container-low to-white/40">
+<span class="material-symbols-outlined text-primary/30 mb-2">format_quote</span>
+<p class="font-body-md italic text-on-surface leading-relaxed">
+                    "Consistency is the bridge between goals and accomplishment."
+                </p>
+</div>
+</div>
+<!-- Weekly Progress Graph -->
+<section class="col-span-12 mb-stack-md">
+<div class="glass-card rounded-xl p-6">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-lg-mobile font-bold text-on-surface">Consistency Trend</h3>
+<select class="bg-transparent border-none text-primary font-label-caps focus:ring-0">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="h-48 w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 700 200">
+<!-- Chart Grid Lines -->
+<line stroke="#e0e3e5" stroke-dasharray="4" stroke-width="1" x1="0" x2="700" y1="40" y2="40"></line>
+<line stroke="#e0e3e5" stroke-dasharray="4" stroke-width="1" x1="0" x2="700" y1="100" y2="100"></line>
+<line stroke="#e0e3e5" stroke-dasharray="4" stroke-width="1" x1="0" x2="700" y1="160" y2="160"></line>
+<!-- Gradient Fill -->
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#006686;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#006686;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,150 Q100,120 200,160 T400,60 T700,40 L700,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<!-- Smooth Line -->
+<path class="chart-path" d="M0,150 Q100,120 200,160 T400,60 T700,40" fill="none" stroke="#006686" stroke-linecap="round" stroke-width="4"></path>
+<!-- Data Points -->
+<circle cx="200" cy="160" fill="#006686" r="5" stroke="white" stroke-width="2"></circle>
+<circle cx="400" cy="60" fill="#006686" r="5" stroke="white" stroke-width="2"></circle>
+<circle cx="700" cy="40" fill="#006686" r="5" stroke="white" stroke-width="2"></circle>
+</svg>
+<div class="flex justify-between mt-4 px-2 text-[10px] font-label-caps text-on-surface-variant">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Habits List -->
+<section class="col-span-12">
+<h3 class="font-headline-lg-mobile font-bold text-on-surface mb-stack-sm">Morning Routine</h3>
+<div class="flex flex-col gap-3">
+<!-- Habit 1 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group transition-all hover:translate-x-1">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">self_improvement</span>
+</div>
+<div>
+<h4 class="font-body-md font-bold text-on-surface">Daily Meditation</h4>
+<p class="font-body-sm text-on-surface-variant">15 mins • Mental Clarity</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border-2 border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">check</span>
+</button>
+</div>
+<!-- Habit 2 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between group transition-all hover:translate-x-1 opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<h4 class="font-body-md font-bold text-on-surface">Hydrate</h4>
+<p class="font-body-sm text-on-surface-variant">500ml • Physical Health</p>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">done_all</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-margin-mobile z-50 flex items-center gap-2 bg-primary text-white px-6 py-4 rounded-full shadow-xl shadow-primary/40 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-caps">ADD HABIT</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/70 backdrop-blur-lg border-t border-white/30 shadow-[0_-4px_20px_rgba(125,211,252,0.15)] rounded-t-xl px-2 py-3 pb-safe flex justify-around items-center">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-full px-4 py-1 active:scale-110 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-caps text-[10px]">Dashboard</span>
+</a>
+<!-- Habits -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-label-caps text-[10px]">Habits</span>
+</a>
+<!-- Niyam -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-caps text-[10px]">Niyam</span>
+</a>
+<!-- Planner -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-[10px]">Planner</span>
+</a>
+<!-- Stats -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-[10px]">Stats</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the progress ring on load
+        window.addEventListener('load', () => {
+            const circle = document.querySelector('.progress-ring-circle');
+            if (circle) {
+                const radius = circle.r.baseVal.value;
+                const circumference = radius * 2 * Math.PI;
+                const offset = circumference - (65 / 100 * circumference);
+                circle.style.strokeDasharray = `${circumference} ${circumference}`;
+                circle.style.strokeDashoffset = circumference;
+                
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = offset;
+                }, 100);
+            }
+        });
+
+        // Add scroll effect to TopAppBar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

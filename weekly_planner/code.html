@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadc",
+                        "primary": "#006686",
+                        "inverse-on-surface": "#eff1f3",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#005b78",
+                        "on-secondary-fixed-variant": "#224e47",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#c0e8ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#5c4d70",
+                        "secondary-fixed": "#bdece2",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#7bd1fa",
+                        "tertiary": "#67587b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-container": "#bdece2",
+                        "surface-bright": "#f7f9fb",
+                        "outline-variant": "#bec8ce",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#a2d0c6",
+                        "background": "#f7f9fb",
+                        "surface-tint": "#006686",
+                        "primary-fixed-dim": "#7bd1fa",
+                        "tertiary-fixed": "#eddcff",
+                        "tertiary-container": "#d4c1ea",
+                        "outline": "#6f787e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#4f4062",
+                        "tertiary-fixed-dim": "#d2bfe8",
+                        "on-secondary-container": "#416c65",
+                        "secondary": "#3b665f",
+                        "on-tertiary-fixed": "#221534",
+                        "primary-container": "#7dd3fc",
+                        "on-primary-fixed": "#001e2b",
+                        "surface-container": "#eceef0",
+                        "on-primary-fixed-variant": "#004d66",
+                        "on-surface-variant": "#3f484e",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "stack-sm": "12px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "stack-md": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .bg-celestial-gradient {
+            background: linear-gradient(135deg, #f7f9fb 0%, #e0f2fe 100%);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-celestial-gradient min-h-screen font-body-md text-on-surface antialiased">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/20 shadow-sm shadow-primary/5 h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User" class="w-full h-full object-cover" data-alt="A high-quality 3D rendered avatar of a young professional with a friendly expression. The lighting is soft and airy, matching a celestial light-mode aesthetic. The background is a soft blue gradient, reinforcing a peaceful and disciplined atmosphere of a high-end productivity application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvqlXejnubRviYt6hLKOhcOsCA0O3YXSmuSDOkZicghxgO0Jlt59Qru7cdzV1gyjKDL1JlnwWX0XeF__SpQt5o0lPN0_sgppzPqs7WhY2ktn5ddKRmEj5ppLvlyivL1GhFhetKc_M2UgkpzC4rx9xdX6R4yUQDo8y5dIWKobYzxUXo2VBsJt9yexBMTCtSEEC3xh46QQSL6j8htF0lFM113674dnF2Ic0bLDe_30u2HoSpetfrOODz2jEJc6f1klfz44fkMewWzdhv"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Plan Your Week</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-2xl mx-auto space-y-stack-md">
+<!-- Horizontal Calendar Strip -->
+<section class="flex justify-between items-center overflow-x-auto pb-4 gap-3 no-scrollbar">
+<!-- Mon -->
+<button class="flex flex-col items-center gap-2 min-w-[56px] py-4 rounded-xl glass-card border-primary/20 shadow-sm active:scale-95 transition-transform">
+<span class="font-label-caps text-label-caps text-on-surface-variant/70">MON</span>
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="absolute w-full h-full" viewbox="0 0 36 36">
+<circle class="text-primary/10" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="20" stroke-width="3"></circle>
+</svg>
+<span class="text-body-sm font-bold text-primary">12</span>
+</div>
+</button>
+<!-- Tue (Selected) -->
+<button class="flex flex-col items-center gap-2 min-w-[64px] py-5 rounded-2xl bg-primary text-white shadow-lg shadow-primary/20 active:scale-95 transition-transform border border-white/20">
+<span class="font-label-caps text-label-caps text-white/80">TUE</span>
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="absolute w-full h-full" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="16" stroke="rgba(255,255,255,0.2)" stroke-width="3"></circle>
+<circle class="progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke="white" stroke-dasharray="100" stroke-dashoffset="45" stroke-width="3"></circle>
+</svg>
+<span class="text-body-sm font-bold">13</span>
+</div>
+</button>
+<!-- Wed -->
+<button class="flex flex-col items-center gap-2 min-w-[56px] py-4 rounded-xl glass-card shadow-sm active:scale-95 transition-transform">
+<span class="font-label-caps text-label-caps text-on-surface-variant/70">WED</span>
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="absolute w-full h-full" viewbox="0 0 36 36">
+<circle class="text-primary/10" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="90" stroke-width="3"></circle>
+</svg>
+<span class="text-body-sm font-bold text-primary">14</span>
+</div>
+</button>
+<!-- Thu -->
+<button class="flex flex-col items-center gap-2 min-w-[56px] py-4 rounded-xl glass-card shadow-sm active:scale-95 transition-transform">
+<span class="font-label-caps text-label-caps text-on-surface-variant/70">THU</span>
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="absolute w-full h-full" viewbox="0 0 36 36">
+<circle class="text-primary/10" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="100" stroke-width="3"></circle>
+</svg>
+<span class="text-body-sm font-bold text-primary">15</span>
+</div>
+</button>
+<!-- Fri -->
+<button class="flex flex-col items-center gap-2 min-w-[56px] py-4 rounded-xl glass-card shadow-sm active:scale-95 transition-transform">
+<span class="font-label-caps text-label-caps text-on-surface-variant/70">FRI</span>
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="absolute w-full h-full" viewbox="0 0 36 36">
+<circle class="text-primary/10" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="100" stroke-width="3"></circle>
+</svg>
+<span class="text-body-sm font-bold text-primary">16</span>
+</div>
+</button>
+</section>
+<!-- Stats Overview -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="glass-card p-4 rounded-2xl shadow-sm border-l-4 border-l-primary">
+<span class="font-label-caps text-label-caps text-on-surface-variant/60 block mb-1">COMPLETED</span>
+<p class="font-headline-lg text-primary">12 <small class="text-body-sm font-normal">tasks</small></p>
+</div>
+<div class="glass-card p-4 rounded-2xl shadow-sm border-l-4 border-l-tertiary">
+<span class="font-label-caps text-label-caps text-on-surface-variant/60 block mb-1">STREAK</span>
+<p class="font-headline-lg text-tertiary">8 <small class="text-body-sm font-normal">days</small></p>
+</div>
+</div>
+<!-- Task List Selection -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg-mobile text-on-surface">Daily Missions</h2>
+<button class="text-primary font-label-caps text-label-caps hover:underline transition-all">VIEW ALL</button>
+</div>
+<!-- Task Card: Study Goals -->
+<div class="glass-card p-4 rounded-2xl shadow-md border-white/40 flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-[18px] text-on-surface">Study Goals</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-error/10 text-error font-label-caps text-[10px]">HIGH</span>
+<span class="font-body-sm text-on-surface-variant/60 text-[12px]">2 hours remaining</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary-container group-active:scale-90 transition-transform"></div>
+</div>
+<!-- Task Card: Job Tasks -->
+<div class="glass-card p-4 rounded-2xl shadow-md border-white/40 flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">work</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-[18px] text-on-surface">Job Tasks</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-caps text-[10px]">MEDIUM</span>
+<span class="font-body-sm text-on-surface-variant/60 text-[12px]">5 items left</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary-container flex items-center justify-center group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+</div>
+</div>
+<!-- Task Card: Soup Corner -->
+<div class="glass-card p-4 rounded-2xl shadow-md border-white/40 flex items-center justify-between group hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-[18px] text-on-surface">Business (Soup Corner)</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-caps text-[10px]">LOW</span>
+<span class="font-body-sm text-on-surface-variant/60 text-[12px]">Inventory check</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-primary-container group-active:scale-90 transition-transform"></div>
+</div>
+</div>
+<!-- Productivity Note -->
+<div class="glass-card p-6 rounded-3xl bg-primary/5 border-dashed border-primary/20 relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-lg-mobile text-[16px] text-primary-fixed-variant mb-2">Weekly Inspiration</h4>
+<p class="font-body-sm italic text-on-surface-variant">"Discipline is the bridge between goals and accomplishment."</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-primary/10 text-[120px]">auto_awesome</span>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-6 bg-surface/70 backdrop-blur-lg border-t border-white/30 shadow-[0_-4px_20px_rgba(125,211,252,0.15)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all active:scale-110">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-caps text-label-caps mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all active:scale-110">
+<span class="material-symbols-outlined" data-icon="Check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps mt-1">Habits</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all active:scale-110">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-caps text-label-caps mt-1">Niyam</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-full px-4 py-1 active:scale-110">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Planner</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all active:scale-110">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-caps text-label-caps mt-1">Stats</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for task selection
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const check = this.querySelector('.w-6.h-6');
+                if (check) {
+                    if (check.innerHTML.trim() === '') {
+                        check.innerHTML = '<span class="material-symbols-outlined text-[16px] text-primary">check</span>';
+                        check.classList.add('bg-primary-container/20');
+                    } else {
+                        check.innerHTML = '';
+                        check.classList.remove('bg-primary-container/20');
+                    }
+                }
+            });
+        });
+
+        // Interactive ripple-like effect on background
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth * 100;
+            const y = e.clientY / window.innerHeight * 100;
+            document.body.style.background = `radial-gradient(circle at ${x}% ${y}%, #f0f9ff 0%, #f7f9fb 50%, #e0f2fe 100%)`;
+        });
+    </script>
+</body></html>

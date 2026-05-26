@@ -1,0 +1,15 @@
+# App
+skyhabit/node_modules/
+skyhabit/.next/
+skyhabit/out/
+skyhabit/.env
+skyhabit/.env.*
+!skyhabit/.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
