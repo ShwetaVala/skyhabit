@@ -12,14 +12,14 @@ export async function GET(req: NextRequest) {
   if (!user) return jsonError("Unauthorized", 401);
 
   const { searchParams } = new URL(req.url);
-  const module = searchParams.get("module");
+  const moduleFilter = searchParams.get("module");
   const category = searchParams.get("category");
   const date = searchParams.get("date") ?? todayKey();
 
   await connectDB();
 
   const filter: Record<string, unknown> = { userId: user.id };
-  if (module) filter.module = module;
+  if (moduleFilter) filter.module = moduleFilter;
   if (category && category !== "all") filter.category = category;
 
   const habits = await Habit.find(filter).sort({

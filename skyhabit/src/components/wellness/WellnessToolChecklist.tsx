@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
@@ -56,11 +56,7 @@ export function WellnessToolChecklist({
 }: {
   tools?: WellnessToolDef[];
 }) {
-  const [checked, setChecked] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    setChecked(loadChecks());
-  }, []);
+  const [checked, setChecked] = useState<Record<string, boolean>>(loadChecks);
 
   function toggle(id: string) {
     setChecked((prev) => {

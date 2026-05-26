@@ -12,12 +12,12 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const date = searchParams.get("date") ?? todayKey();
-  const module = searchParams.get("module");
+  const moduleFilter = searchParams.get("module");
 
   await connectDB();
 
   const filter: Record<string, unknown> = { userId: user.id, date };
-  if (module) filter.module = module;
+  if (moduleFilter) filter.module = moduleFilter;
 
   const tasks = await Task.find(filter).sort({ order: 1, createdAt: 1 });
   return jsonOk({
